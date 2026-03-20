@@ -99,6 +99,12 @@ public class Archon_Implode extends ArchonSkill
 		if(target==null)
 			return false;
 
+		if(target==mob)
+		{
+			mob.tell(L("You cannot implode yourself."));
+			return false;
+		}
+
 		if(!super.invoke(mob,commands,givenTarget,auto,asLevel))
 			return false;
 
@@ -117,9 +123,9 @@ public class Archon_Implode extends ArchonSkill
 				target.setHitPoints(0);
 				CMLib.combat().postDeath(mob, target, null);
 
-				// Relocate to room ID 1 (mud school)
+				// Relocate to room ID 1 (mud school) if target is still in the room
 				final Room mudSchool = CMLib.map().getRoom("1");
-				if((mudSchool != null) && (target.location() != null) && (target.location() != mudSchool))
+				if((mudSchool != null) && (target.location() != null) && (target.location() != mudSchool) && (target.location() == mob.location()))
 				{
 					mudSchool.bringMobHere(target, false);
 				}
