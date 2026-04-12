@@ -62,7 +62,7 @@ public class Dragon extends StdMOB implements MOBPossessor
 	public final static int VERYOLD				= 7;	// 5
 	public final static int ANCIENT				= 8;	// 3
 
-	public final static int DRAGONCOLORCOUNT	= 10;
+	public final static int DRAGONCOLORCOUNT	= 11;
 
 	// ===== Defined Values for Dragon Colors
 	public final static int WHITE				= 0;
@@ -75,6 +75,7 @@ public class Dragon extends StdMOB implements MOBPossessor
 	public final static int BRONZE				= 7;
 	public final static int SILVER				= 8;
 	public final static int GOLD				= 9;
+	public final static int PURPLE				= 10;
 
 	// ===== Defined Value for holding the Dragon Type
 	protected int DragonColor()
@@ -206,6 +207,10 @@ public class Dragon extends StdMOB implements MOBPossessor
 		case GOLD:
 			PointMod = 5;
 			CMLib.factions().setAlignment(this, Faction.Align.GOOD);
+			break;
+		case PURPLE:
+			PointMod = 3;
+			CMLib.factions().setAlignment(this, Faction.Align.EVIL);
 			break;
 		default:
 			PointMod = 3;
@@ -341,6 +346,9 @@ public class Dragon extends StdMOB implements MOBPossessor
 			break;
 		case GOLD:
 			returnVal = new StringBuffer("Gold");
+			break;
+		case PURPLE:
+			returnVal = new StringBuffer("Purple");
 			break;
 		default:
 			returnVal = new StringBuffer("Unknown");
@@ -482,6 +490,11 @@ public class Dragon extends StdMOB implements MOBPossessor
 				weaponType= Weapon.TYPE_GASSING;
 			}
 			break;
+		case PURPLE:
+			msgText = "The dragon unleashes a wave of necrotic energy at <T-NAME>.";
+			affectCode = CMMsg.TYP_UNDEAD;
+			weaponType = Weapon.TYPE_BURSTING;
+			break;
 		default:
 			return false;
 		}
@@ -610,6 +623,9 @@ public class Dragon extends StdMOB implements MOBPossessor
 		case BLACK:
 		case COPPER:
 			charStats().setStat(CharStats.STAT_SAVE_ACID,charStats().getStat(CharStats.STAT_SAVE_ACID)+100);
+			break;
+		case PURPLE:
+			charStats().setStat(CharStats.STAT_SAVE_UNDEAD,charStats().getStat(CharStats.STAT_SAVE_UNDEAD)+100);
 			break;
 		}
 	}
