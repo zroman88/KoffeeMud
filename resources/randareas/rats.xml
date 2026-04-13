@@ -1015,6 +1015,7 @@ See guides/RandomAreas.html for information about documents of this type.
 	<STRING pickweight="1" define="dragon_alignment=10000">bronze</STRING>
 	<STRING pickweight="1" define="dragon_alignment=10000">silver</STRING>
 	<STRING pickweight="1" define="dragon_alignment=10000">gold</STRING>
+	<STRING pickweight="2" define="dragon_alignment=-10000">purple</STRING>
 </STRING>
 
 <STRING id="rats_leaf_exit" select="any-1">
