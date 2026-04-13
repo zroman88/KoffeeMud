@@ -258,6 +258,7 @@ public class Dragonbreath extends StdAbility
 		{"BRONZE","l"},
 		{"SILVER","c"},
 		{"GOLD","g"},
+		{"PURPLE","u"},
 	};
 
 	@Override
